@@ -1,0 +1,27 @@
+The Brief
+Build a small web app where a user types a GitHub username, and the app displays that user's public
+profile along with a list of their public repositories. The frontend should never call the GitHub API
+directly - your Node.js backend will be the proxy.
+Why proxy through the backend? Two reasons we want you to think about: (1) you can cache
+responses to avoid hitting GitHub's rate limit, and (2) in a real app, you would attach an API token
+server-side rather than expose it in the browser.
+Functional Requirements
+Must Have
+• Input field where a user enters a GitHub username and hits search.
+• Display the user's avatar, name, bio, follower count, following count, and public repo count.
+• Display a list of the user's public repositories, with name, description, primary language, star
+count, and last updated date.
+• Sort the repo list by stars, by name, or by last updated - user choice.
+• Handle the case where the username does not exist (show a clear error).
+• Handle network errors and the GitHub rate limit gracefully.
+Should Have
+• Server-side caching - if the same username is requested within the last 60 seconds, return
+the cached response instead of hitting GitHub again. In-memory cache is fine.
+• Loading states while the request is in flight (skeletons or spinners).
+• Pagination or 'load more' if the user has lots of repos (GitHub returns 30 per page by
+default).
+• Click a repo to expand and see additional details (e.g. open issues count, default branch).
+Nice to Have (Bonus)
+• A 'recently searched' list that persists in localStorage.
+• Show a small chart of repo languages used across the profile.
+• Debounced search-as-you-type.
